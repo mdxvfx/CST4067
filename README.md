@@ -109,6 +109,7 @@ Item 6 (*Allowed*) use of [IC-Relight LoRA]() to integrate live action footage w
 
   - Input: principal photography plates from a film shoot `iptc::digitalCapture`
   - Output: modified plates for compositing with `iptc::digitallyCreated` CG background renderings
+  - Restriction: only allowed for human user
 
 Item 7 (*Allowed*) [Nano Banana](https://gemini.google/overview/image-generation/) generated storyboard and shot style frame generated from concept art and screenplay breakdown
 
