@@ -41,7 +41,7 @@ More importantly for this project, the schema recommends defaulting to an assume
 
 As well as tracking authorship *via* metadata to monitor the level of generative AI in a film or animation production, the project will propose a system for controlling access to media by both humans and agents in the team.
 
-Current studio teams use production tracking tools to manage the development, completion and delivery of shots for a film or animation.  Tools such as [Shotgrid]() and [Kitsu]() already allow teams to store work in progress in a database for asset tracking, task assignment and shot review.  These systems already provide authentication and access control so that team members can only view or edit media assets they have permissions to use.  Access control to shot data within a film, visual effects or animation production is largely a solved problem.  Where this project adds something new is in the access not only to assets but also to tools.  This is particularly important for agents working within a team which may be allowed to perform some automations on media but not others depending on the policy of the team.
+Current studio teams use production tracking tools to manage the development, completion and delivery of shots for a film or animation.  Tools such as [Shotgrid](https://shotgrid.autodesk.com/) and [Kitsu](https://www.cg-wire.com/kitsu/) already allow teams to store work in progress in a database for asset tracking, task assignment and shot review.  These systems already provide authentication and access control so that team members can only view or edit media assets they have permissions to use.  Access control to shot data within a film, visual effects or animation production is largely a solved problem.  Where this project adds something new is in the access not only to assets but also to tools.  This is particularly important for agents working within a team which may be allowed to perform some automations on media but not others depending on the policy of the team.
 
 For example, teams might allow an agent to automatically catalogue and label footage by analysing frame contents when it uploads it into the database, but not alter its frame rate even if the frame rate doesn't conform to the rest of the footage in the production, preferring a human team member to do the conforming manually.  These sorts of policies would be enforced by limiting access to specific tools in the pipeline.
 
@@ -69,15 +69,15 @@ Here are three scenarios illustrating the steps in a production involving hybrid
 **Scenario 1**
 
 Hybrid team allows AI for pre-production but *not* for "final pixel" outputs.
-This is most similar to the [Netflix Partner Regulations]() for shows allowed on their streaming platform.
+This is most similar to the [Netflix Partner Regulations](https://studiopartner.netflix.net/studio/generative-workflows-applications-and-use-cases) for shows allowed on their streaming platform.
 
-Item 1 (*Allowed*) use of [Nano Banana]() for generation of character sheets from human created concept art
+Item 1 (*Allowed*) use of [Nano Banana](https://gemini.google/overview/image-generation/) for generation of character sheets from human created concept art
 
   - Input: `iptc::digitalCreation` Image
   - Output: `iptc::trainedAlgorithmicMedia` Image
   - Restriction: output must not appear in final pixel outputs
     
-Item 2 (*Disallowed*) use of [Tripo AI]() to generate 3D mesh from character sheet
+Item 2 (*Disallowed*) use of [Tripo AI](https://www.tripo3d.ai/) to generate 3D mesh from character sheet
 
   - Input: `iptc::trainedAlgorithmicMedia` Image
   - Output: `iptc::trainedAlgorithmicMedia` Geometry
@@ -89,7 +89,7 @@ Item 3 (*Allowed*) use of Unreal Monocular Metahuman plugin
   - Output: `iptc::trainedAlgorithmicMedia` Skeletal Data
   - Restriction: output is different form of the input
 
-Item 4 (*Disallowed*) use of [NVidia Komodo]() generative animation data
+Item 4 (*Disallowed*) use of [NVidia Kimodo](https://research.nvidia.com/labs/sil/projects/kimodo/) generative animation data
 
   - Input: `iptc::digitalCreation` Text Prompt
   - Output: `iptc::trainedAlgorithmicMedia` Skeletal Data
@@ -100,7 +100,7 @@ The difference between Item 3 and Item 4 is that Item 3 is not predicting the Sk
 
 Hybrid team allows use of ML techniques to modify their input media and generate temporary previews (pre-visualisation) versions of shots but *not* generate new frames for final output.  All creative decisions must be supervised by a human team member.
 
-Item 5 (*Allowed*) use [LTX 2.5 Alpha Gen]() to generate mattes for film shots
+Item 5 (*Allowed*) use [LTX 2.5 Alpha Gen](https://ltx.io/model/capabilities/alpha-channel-video-generation) to generate mattes for film shots
 
   - Input: principal photography plates from a film shoot `iptc::digitalCapture`
   - Output: alpha channel masks isolating the actors
@@ -110,7 +110,7 @@ Item 6 (*Allowed*) use of [IC-Relight LoRA]() to integrate live action footage w
   - Input: principal photography plates from a film shoot `iptc::digitalCapture`
   - Output: modified plates for compositing with `iptc::digitallyCreated` CG background renderings
 
-Item 7 (*Allowed*) [Nano Banana]() generated storyboard and shot style frame generated from concept art and screenplay breakdown
+Item 7 (*Allowed*) [Nano Banana](https://gemini.google/overview/image-generation/) generated storyboard and shot style frame generated from concept art and screenplay breakdown
 
   - Input: human made concept art `iptc::digitallyCreated`
   - Input: human written screen play `iptc::digitallyCreated`
@@ -124,7 +124,7 @@ Item 8 (*Allowed*) [MiniMax H3 restyling](https://comfy.org/hub/workflows/minima
   - Output: generative AI composites of actors with background `iptc::compositeSynthetic`
   - Restriction: 
 
-Item 9 (*Disallowed*) [Layout to Render]() clay render to preview composite of a shot from the storyboard
+Item 9 (*Disallowed*) [Layout to Render](https://fix-it-in-prompt-ltx-vfx-week.vercel.app/#video-mikkel) clay render to preview composite of a shot from the storyboard
 
   - Input A: human made `iptc::digitalCreation` 3D block out scene
   - Input B: Item 5 above created by a human using an approved ML tool
@@ -137,7 +137,7 @@ Item 9 (*Disallowed*) [Layout to Render]() clay render to preview composite of a
 
 Hybrid team with agents acting autonomously to prepare input and output media that does not form final pixels.
 
-Item 10 (*Allowed*) [Layout to Render]() clay render to preview composite of a shot from the storyboard
+Item 10 (*Allowed*) [Layout to Render](https://fix-it-in-prompt-ltx-vfx-week.vercel.app/#video-mikkel) clay render to preview composite of a shot from the storyboard
 
   - Input A: human made `iptc::digitalCreation` 3D block out scene
   - Input B: Item 5 above created automatically by an agent working autonomously 
