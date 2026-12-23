@@ -176,11 +176,13 @@ The full set of levels are as follows:
 - L1  algorithmic outputs not involving machine learning
 - L2  approved Machine Learning technique
 - L3  generative output used as reference only
-- L4  generative images (or sounds) appearing as final pixels for a shot
-- L5  fully generative
+- L4  generative images (or sounds) appearing as an element in a shot
+- L5  fully generated image
 - UNKNOWN
 
+In a Film or Animation production pipeline, `outputs` from one department or production stage become `inputs` for departments and workflows further down the pipeline.  The goal is to track this flow of information through the pipeline and reason over the level of taint so that a studio can impose policy over their use of GenAI.
 
+This is complicated by several factors.  Firstly, generated elements could be temporary placeholders which will be replaced by human outputs later in the pipeline.  In this case, a production might forbid GenAI overall but allow it temporarily.  Secondly, a full production shot can consist of hundreds or even thousands of input elements.  Different elements contribute unequally to the final image.  A generated image of a film set **L4** appearing as a background for a green screen shot is more of a taint than an AI generated (**L4**) 3D model used as a prop and inferred from a GenAI concept image (also **L4**).  In other words, the overall GenAI taint of the final shot isn't simply the highest level of all its inputs, it also depends on how those inputs are used.
 
 ### Testing and Evaluation
 
