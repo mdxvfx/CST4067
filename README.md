@@ -172,13 +172,13 @@ Each `input` and `output` will be assigned one of seven levels denoting increasi
 
 The full set of levels are as follows:
 
-. L0  Human created
-. L1  algorithmic outputs not involving machine learning
-. L2  approved Machine Learning technique
-. L3  generative output used as reference only
-. L4  generative images (or sounds) appearing as final pixels for a shot
-. L5  fully generative
-. UNKNOWN
+- L0  Human created
+- L1  algorithmic outputs not involving machine learning
+- L2  approved Machine Learning technique
+- L3  generative output used as reference only
+- L4  generative images (or sounds) appearing as final pixels for a shot
+- L5  fully generative
+- UNKNOWN
 
 
 
